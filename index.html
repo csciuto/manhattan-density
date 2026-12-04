@@ -46,14 +46,21 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,36px);lin
 .seg button{font-family:var(--display);font-weight:700;font-size:14px;border:0;background:transparent;color:var(--muted);padding:7px 16px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .seg button:focus-visible{outline:2px solid var(--b2);outline-offset:2px}
+.hint{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .stage{position:relative;margin:0 -8px}
-canvas{display:block;width:100%}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+canvas.drag{cursor:grabbing}
 .yr{position:absolute;left:12px;top:8px;font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,54px);line-height:1;pointer-events:none}
 .legend{position:absolute;left:12px;bottom:10px;font-family:var(--display);font-size:13px;line-height:1.35;pointer-events:none}
 .legend .t{font-weight:500;margin-bottom:4px;color:var(--fg)}
 .legend div.r{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
 .legend i{width:13px;height:13px;border:1px solid rgba(0,0,0,.25);display:inline-block}
 @media (max-width:640px){.legend{position:static;margin:4px 12px 0}.yr{font-size:30px}}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);box-shadow:0 4px 18px rgba(0,0,0,.12);padding:8px 10px;border-radius:6px;font-size:13px;min-width:180px;max-width:240px}
+.tip b{font-family:var(--display);font-weight:700;display:block}
+.tip span{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.tip table{font-family:var(--mono);font-size:12px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.tip td{padding:1px 0}.tip td+td{text-align:right}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin-top:22px;border-top:2px solid var(--fg)}
 .fact{padding:14px 18px 6px 0;min-width:0}
 .fact .n{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -76,11 +83,17 @@ canvas{display:block;width:100%}
       <button id="v20" aria-pressed="true">2020</button>
       <button id="vch" aria-pressed="false">Change</button>
     </div>
+    <div class="seg" role="group" aria-label="Turn the island">
+      <button id="turnL" aria-label="Turn left" title="Turn left">↺</button>
+      <button id="turnR" aria-label="Turn right" title="Turn right">↻</button>
+    </div>
+    <span class="hint">Drag to turn · hover or tap a tract</span>
   </div>
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Oblique 3D map of Manhattan census tracts, extruded by residential density"></canvas>
     <div class="yr" id="yr">2020</div>
     <div class="legend" id="legend"></div>
+    <div class="tip" id="tip" hidden></div>
   </div>
   <div class="facts" id="facts"></div>
   <div class="notes">
