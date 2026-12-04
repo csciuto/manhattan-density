@@ -42,6 +42,19 @@ test('year and change views switch the legend and the big label', async ({ page 
   await expect(page.locator('#legend')).toContainText('Within ±10');
 });
 
+test('hovering a tract shows its numbers @desktop', async ({ page }) => {
+  await page.goto(APP);
+  await expect(page.locator(READY).first()).toBeVisible();
+  const box = await page.locator('#cv').boundingBox();
+  let shown = false;
+  for (let fx = 0.3; fx <= 0.7 && !shown; fx += 0.05) {
+    await page.mouse.move(box.x + box.width * fx, box.y + box.height * 0.6);
+    shown = await page.locator('#tip').isVisible();
+  }
+  expect(shown).toBe(true);
+  await expect(page.locator('#tip')).toContainText('p/ha');
+});
+
 test('nothing scrolls sideways and the footer shows contact and version', async ({ page }) => {
   await page.goto(APP);
   const w = page.viewportSize().width;
